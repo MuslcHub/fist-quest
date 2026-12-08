@@ -1,0 +1,27 @@
+name = "fist-quest"
+main = "src/worker.js"
+compatibility_date = "2025-06-01"
+
+# Статика (index.html, game.js, style.css) раздаётся бесплатно, без вызова воркера
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+[[durable_objects.bindings]]
+name = "ROOM"
+class_name = "Room"
+
+# SQLite-бэкенд для DO доступен и на бесплатном плане
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Room"]
+
+# Лидерборд (необязательно). Создай namespace:
+#   npx wrangler kv namespace create LEADERBOARD
+# и раскомментируй блок, подставив id. Без KV игра работает, просто без таблицы рекордов.
+# [[kv_namespaces]]
+# binding = "LEADERBOARD"
+# id = "PASTE_ID_HERE"
+
+[observability]
+enabled = true
