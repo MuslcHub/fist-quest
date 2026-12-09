@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#1b1530">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Кулачный Поход">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/icon-192.png">
+  <link rel="apple-touch-icon" href="/icon-180.png">
+  <title>Кулачный Поход — кооп beat 'em up</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div id="wrap">
+    <canvas id="game" width="960" height="540"></canvas>
+    <div id="hudbtns" class="hidden">
+      <button id="btn-shop" class="hidden">🛒</button>
+      <button id="btn-inv">🎒</button>
+      <button id="btn-map">🗺</button>
+      <button id="invite">🔗</button>
+    </div>
+
+    <div id="touch" class="hidden">
+      <div id="pad"><div id="knob"></div></div>
+      <div id="btns">
+        <button data-k="u" class="b ult">⚡<small>Ульта</small></button>
+        <button data-k="s" class="b">💨<small>Подкат</small></button>
+        <button data-k="j" class="b">⤒<small>Прыжок</small></button>
+        <button data-k="atk" class="b big">⚔️<small>Удар</small></button>
+      </div>
+    </div>
+
+    <div id="dlg" class="hidden"></div>
+    <div id="panel" class="hidden"></div>
+    <div id="mappanel" class="hidden"></div>
+    <div id="toast" class="hidden"></div>
+    <div id="pausebox" class="hidden"></div>
+  </div>
+
+  <div id="rotate" class="hidden"><div class="phone">📱</div><p>Поверни устройство горизонтально</p><small>Игра идёт только в горизонтальном режиме. Пока ты в вертикальном, у всех пауза.</small></div>
+
+  <div id="lobby">
+    <div class="card">
+      <h1>Кулачный <span>Поход</span></h1>
+      <p class="sub">кооперативный beat 'em up · до 4 игроков в реальном времени</p>
+
+      <label class="field">Имя героя
+        <input id="name" maxlength="12" placeholder="Герой" autocomplete="off">
+      </label>
+
+      <div class="classes">
+        <button class="cls" data-c="warrior"><b>🛡️</b><span>Воин</span><em>танк, меч и щит</em></button>
+        <button class="cls" data-c="mage"><b>🔮</b><span>Маг</span><em>посох, дальний урон</em></button>
+        <button class="cls" data-c="rogue"><b>🗡️</b><span>Плут</span><em>быстрый, бэкстаб ×2</em></button>
+        <button class="cls" data-c="healer"><b>✚</b><span>Лекарь</span><em>булава, лечит</em></button>
+      </div>
+      <p class="hint">Класс задаёт характеристики и стартовое оружие. Любое найденное оружие и щит может взять любой герой.</p>
+
+      <button id="create" class="primary">Создать комнату</button>
+      <div class="row">
+        <input id="code" placeholder="КОД" maxlength="8" autocomplete="off">
+        <button id="join">Войти по коду</button>
+      </div>
+      <button id="install" class="hidden">📲 Установить как приложение</button>
+      <div id="msg"></div>
+
+      <details class="help">
+        <summary>Управление</summary>
+        <p><b>WASD / стрелки</b> — ходить · <b>J</b> — удар: коротко — обычный, держи — сильный · <b>Пробел</b> — прыжок · <b>K</b> — подкат · <b>L</b> — ульта (шкала 100%) · <b>E</b> — выпить зелье · <b>Q</b> — кинуть зелье · <b>I</b> — рюкзак · <b>M</b> — карта · <b>Enter</b> — дальше в диалоге.</p>
+        <p>На телефоне: стик слева, кнопки справа. Нажми на карточку героя вверху: на свою — выпьешь зелье, на союзника — кинешь ему. Играть нужно в горизонтальном режиме.</p>
+        <p class="ios" id="iosnote">iPhone: «Поделиться» → «На экран Домой».</p>
+      </details>
+
+      <h3>🏆 Лучшие отряды</h3>
+      <ol id="top"><li class="muted">загрузка…</li></ol>
+    </div>
+  </div>
+
+  <script src="/common.js"></script>
+  <script src="/art.js"></script>
+  <script src="/ui.js"></script>
+  <script src="/game.js"></script>
+</body>
+</html>
